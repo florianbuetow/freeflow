@@ -14,9 +14,7 @@ npx playwright install chromium
 npm run dev
 ```
 
-Open the URL Vite prints. The home page has a working **Flow Studio** and a searchable **Feature directory**. Each example has its own canvas. Choose **Maximise** to give it more room or **Read guide** to see how to use it.
-
-All examples and downloads are public. Open `/examples` to preview a graph, inspect its source, or download a project without signing in.
+Open the URL Vite prints to explore **Flow Studio** and the searchable **Feature directory**. Each example runs live on its own canvas — choose **Maximise** to expand it or **Read guide** for walkthroughs.
 
 For a first edit, search for **Group Selected Cards**. Select **Design**, hold Shift and select **Build**, then choose **Group Nodes**. Drag the new group to move both steps together. Brief and Ship stay in place.
 
@@ -61,8 +59,6 @@ Import `freeflow/style.css` once in your app. Render `<Freeflow>` inside a conta
 | `freeflow/ui`          | Node headers, actions, typed ports, status indicators and sticky notes                               |
 | `freeflow/flow-studio` | A workflow editor, a local runner, review forms and an interface for connecting an execution service |
 
-See [ReleaseGraph.tsx](docs/examples/ReleaseGraph.tsx) and [Review.tsx](docs/examples/Review.tsx) for complete, runnable examples.
-
 ## Themes
 
 Freeflow ships a pluggable theme engine with 9 built-in presets (`flowchart`, `builder`, `sage`, `violet`, `charcoal`, `paper`, `blueprint`, `brutal`, and `swiss`). Each preset styles cards, handles, edges, canvas grids, controls, minimaps, sticky notes, lanes, and Flow Studio live.
@@ -88,24 +84,18 @@ Use `defineTheme()` and `registerTheme()` to author custom presets, `themeToCss(
 
 ## Render a saved graph
 
-The checkout includes [a three-node request and review diagram](docs/examples/diagram.json). Write an SVG directly or use Chromium to render a PNG.
+Render a saved diagram JSON file (such as [docs/examples/diagram.json](docs/examples/diagram.json)) to SVG or PNG:
 
 ```sh
 npm run render -- docs/examples/diagram.json diagram.svg
 npm run render -- docs/examples/diagram.json diagram.png
 ```
 
-## Distribute Freeflow
-
-Run `npm run release:site` to build the website with its licenses, notices and dependency source archives. Deploy the entire output together. The npm library includes its own notices. Downloadable examples list their dependencies and include source information for the layout engines they use.
-
 ## License
 
 Freeflow is open source under the [MIT License](LICENSE). Third-party dependencies retain their own licenses.
 
 ## Dependencies and licenses
-
-The tables list each package version and its declared license. The [package manifest](package.json) defines the supported version ranges. The [lockfile](package-lock.json) records the exact versions below, including optional packages for other platforms. Some development dependencies also ship in the demo site. Consult the notices in each distribution for the code it bundles.
 
 ### Runtime dependency
 
