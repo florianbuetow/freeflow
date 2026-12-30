@@ -32,7 +32,7 @@ For a first edit, search for **Group Selected Cards**. Select **Design**, hold S
 
 ## Use the library
 
-Install Freeflow in a React 19 project directly from GitHub (or a local checkout / packed tarball) — `"prepare"` builds `dist/library/` automatically on install:
+Install Freeflow in a React 19 project directly from GitHub (or a local checkout):
 
 ```sh
 npm install git+https://github.com/florianbuetow/freeflow.git
@@ -40,7 +40,7 @@ npm install git+https://github.com/florianbuetow/freeflow.git
 npm install /absolute/path/to/freeflow
 ```
 
-> Note: the unscoped `freeflow` name on the public npm registry belongs to an unrelated package. Always install from `https://github.com/florianbuetow/freeflow` (or a local checkout/tarball).
+> Note: the unscoped `freeflow` package on npmjs.com is an unrelated project. Install directly from GitHub using the command above.
 
 You can also scaffold a starter app, copy an example component, or render a saved graph to SVG directly with `npx` (requires Node 24+):
 
@@ -61,7 +61,7 @@ Import `freeflow/style.css` once in your app. Render `<Freeflow>` inside a conta
 | `freeflow/ui`          | Node headers, actions, typed ports, status indicators and sticky notes                               |
 | `freeflow/flow-studio` | A workflow editor, a local runner, review forms and an interface for connecting an execution service |
 
-[ReleaseGraph.tsx](docs/examples/ReleaseGraph.tsx) and [Review.tsx](docs/examples/Review.tsx) are complete examples that compile against the packed library.
+See [ReleaseGraph.tsx](docs/examples/ReleaseGraph.tsx) and [Review.tsx](docs/examples/Review.tsx) for complete, runnable examples.
 
 ## Themes
 
