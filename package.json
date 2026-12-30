@@ -1,0 +1,119 @@
+{
+  "name": "freeflow",
+  "private": false,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --config config/vite.config.ts",
+    "build": "tsc -b && vite build --config config/vite.config.ts && npm run build:library && node scripts/build-server.mjs",
+    "lint": "oxlint -c config/oxlint/oxlintrc.json src scripts config docs e2e",
+    "preview": "vite preview --config config/vite.config.ts",
+    "serve": "node dist/server/main.js",
+    "build:library": "node scripts/build-library.mjs && tsc -p config/tsconfig.library.json",
+    "prepare": "node scripts/build-library.mjs --quiet && tsc -p config/tsconfig.library.json",
+    "test:package": "node scripts/test-package.mjs",
+    "render": "node scripts/render-graph.ts",
+    "test:access": "node scripts/test-workspace-access.mjs",
+    "test:downloads": "node scripts/test-downloads.mjs",
+    "release:site": "npm run build && node scripts/release-sources.mjs"
+  },
+  "peerDependencies": {
+    "@types/react": ">=18",
+    "@types/react-dom": ">=18",
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "@ai-sdk/openai-compatible": "^3.0.100",
+    "@dagrejs/dagre": "^3.1.4",
+    "@playwright/test": "^1.65.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.14",
+    "@types/d3-force": "^3.0.10",
+    "@types/d3-hierarchy": "^3.1.7",
+    "@types/node": "^26.6.11",
+    "@types/nodemailer": "^8.0.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/ws": "^8.18.2",
+    "@vitejs/plugin-react": "^6.3.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "ai": "^7.1.1",
+    "d3-force": "^3.0.1",
+    "d3-hierarchy": "^3.1.3",
+    "dependency-cruiser": "^18.9.0",
+    "elkjs": "^0.12.2",
+    "jsdom": "^31.0.1",
+    "knip": "^6.50.0",
+    "lib0": "^0.2.120",
+    "libavoid-js": "^0.5.0",
+    "nodemailer": "^10.6.3",
+    "oxlint": "^1.96.0",
+    "perfect-freehand": "^1.2.3",
+    "prettier": "^3.10.1",
+    "stripe": "^23.2.0",
+    "typescript": "~6.0.0",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2",
+    "ws": "^8.23.1",
+    "y-protocols": "^1.0.7",
+    "y-websocket": "^3.1.0",
+    "yjs": "^13.6.33"
+  },
+  "description": "Freeflow graph editing and workflow tools for React",
+  "bin": {
+    "freeflow": "./dist/library/cli.js"
+  },
+  "types": "./dist/library/types/freeflow/index.d.ts",
+  "module": "./dist/library/index.js",
+  "sideEffects": [
+    "*.css",
+    "dist/library/*.css"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/library/types/freeflow/index.d.ts",
+      "import": "./dist/library/index.js",
+      "default": "./dist/library/index.js"
+    },
+    "./style.css": {
+      "types": "./dist/library/style.d.css.ts",
+      "default": "./dist/library/style.css"
+    },
+    "./ui": {
+      "types": "./dist/library/types/ui/index.d.ts",
+      "import": "./dist/library/ui.js",
+      "default": "./dist/library/ui.js"
+    },
+    "./flow-studio": {
+      "types": "./dist/library/types/flow-studio/index.d.ts",
+      "import": "./dist/library/flow-studio.js",
+      "default": "./dist/library/flow-studio.js"
+    },
+    "./flow-studio/base.css": {
+      "types": "./dist/library/flow-studio-base.d.css.ts",
+      "default": "./dist/library/flow-studio-base.css"
+    },
+    "./flow-studio/theme.css": {
+      "types": "./dist/library/flow-studio-theme.d.css.ts",
+      "default": "./dist/library/flow-studio-theme.css"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/library",
+    "README.md",
+    "docs/*.md",
+    "docs/examples/*.tsx",
+    "docs/examples/diagram.json",
+    "docs/screenshots/*.png"
+  ],
+  "dependencies": {
+    "zustand": "^5.1.0"
+  },
+  "license": "MIT"
+}

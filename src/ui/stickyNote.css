@@ -1,0 +1,47 @@
+.ff-sticky-note {
+  display: grid;
+  min-width: 210px;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  border-radius: var(--ff-radius-md);
+}
+
+.ff-sticky-note__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ff-sticky-note__swatches {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.ff-sticky-note__swatch {
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border: 1px solid rgba(15, 23, 42, 0.25);
+  border-radius: 999px;
+}
+
+.ff-sticky-note__swatch[aria-pressed='true'] {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}
+
+.ff-sticky-note__input {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.45;
+  resize: vertical;
+}

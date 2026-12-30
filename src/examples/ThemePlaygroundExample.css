@@ -1,0 +1,102 @@
+.ff-theme-playground {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 620px;
+  background: var(--ff-th-stage-bg);
+  color: var(--ff-th-bar-fg);
+  font-family: var(--ff-th-font-body);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--ff-th-bar-rule);
+}
+
+.ff-theme-playground__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding: 10px 14px;
+  background: var(--ff-th-bar-bg);
+  border-bottom: 1px solid var(--ff-th-bar-rule);
+  font-family: var(--ff-th-font-body);
+  z-index: 5;
+}
+
+.ff-theme-playground__themes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.ff-theme-playground__btn,
+.ff-theme-playground__tool {
+  font: 500 12.5px / 1 var(--ff-th-font-body);
+  color: var(--ff-th-bar-fg);
+  background: transparent;
+  border: 1px solid var(--ff-th-bar-rule);
+  border-radius: 8px;
+  min-height: 32px;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+
+.ff-theme-playground__btn[aria-pressed='true'] {
+  border-color: var(--ff-th-bar-fg);
+  background: color-mix(in srgb, var(--ff-th-brand) 10%, var(--ff-th-bar-bg));
+  font-weight: 600;
+}
+
+.ff-theme-playground__swatches {
+  display: inline-flex;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid rgba(15, 23, 42, 0.16);
+}
+
+.ff-theme-playground__swatches i {
+  width: 8px;
+  height: 12px;
+  display: block;
+}
+
+.ff-theme-playground__opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.ff-theme-playground__select {
+  font: 500 12.5px var(--ff-th-font-body);
+  min-height: 32px;
+  border: 1px solid var(--ff-th-bar-rule);
+  border-radius: 8px;
+  padding: 0 9px;
+  background: var(--ff-th-bar-bg);
+  color: var(--ff-th-bar-fg);
+}
+
+.ff-theme-playground__check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  min-height: 32px;
+  padding: 0 4px;
+  cursor: pointer;
+}
+
+.ff-theme-playground__stage {
+  position: relative;
+  flex: 1;
+  min-height: 540px;
+}

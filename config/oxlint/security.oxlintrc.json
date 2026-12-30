@@ -1,0 +1,5 @@
+{
+  "plugins": ["oxc"],
+  "categories": { "correctness": "error" },
+  "rules": { "no-eval": "error" }
+}

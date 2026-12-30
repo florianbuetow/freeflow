@@ -1,0 +1,26 @@
+This site uses libavoid-js 0.5.0 and libavoid under LGPL 2.1 or later.
+The license and warranty disclaimer appear below. You may modify the
+library, replace it, and reverse engineer the combined work to debug
+those modifications. The WebAssembly module is a separate asset.
+
+Source and build instructions
+https://github.com/Aksem/libavoid-js/tree/463f313458eecc7da6ba6cb703049832573edda8
+https://github.com/Aksem/adaptagrams/tree/v1.0.9/cola/libavoid
+
+For a release with local sources, obtain /sources/libavoid-js.tar.gz
+and /sources/adaptagrams.tar.gz from this host. Extract the first archive
+and place the second source tree at build/adaptagrams inside it. Follow
+CONTRIBUTING.md and tools/generate.py to build a replacement. Substitute
+the rebuilt dist/libavoid.wasm for the libavoid asset under assets/ in
+a local copy of this site, retaining the asset filename. For changes to
+the JavaScript bindings, check out the matching release tag of the
+Freeflow repository, replace the installed libavoid-js package in that
+checkout, and run npm run build (or npm run release:site for a hosted
+release with source archives).
+
+The ELK layout engine is distributed under EPL 2.0. The source of
+elkjs 0.12.2 is available from the release host at /sources/elkjs.tar.gz
+and at the following upstream revision. The Java project used by the
+Gradle build is maintained separately.
+https://github.com/kieler/elkjs/tree/4ef2a1def157aab8a5ba6ae0807f888c982f8f7d
+https://github.com/eclipse-elk/elk/tree/v0.12.2

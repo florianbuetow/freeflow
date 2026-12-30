@@ -1,0 +1,51 @@
+.collaboration {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.collaboration button {
+  border: 1px solid #d5d9d0;
+  border-radius: 7px;
+  background: #fff;
+  color: #30362f;
+  padding: 7px 10px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.collaboration button:hover {
+  border-color: #9da69a;
+}
+
+.collaboration .collaboration-leave {
+  border: 0;
+  background: transparent;
+  color: #737b70;
+}
+
+.collaboration-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #6d746a;
+  font-size: 11px;
+}
+
+.collaboration-status > span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #a7ada4;
+}
+
+.collaboration-status.live > span {
+  background: #4aa36c;
+  box-shadow: 0 0 0 3px rgb(74 163 108 / 14%);
+}
+
+.collaboration-status.connecting > span,
+.collaboration-status.reconnecting > span {
+  background: #d3a33c;
+}

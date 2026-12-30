@@ -1,0 +1,13 @@
+# Domain-specific terms that codespell should ignore
+# One word per line, case-insensitive
+
+# JS/TS ecosystem tool and package names
+vite
+vitest
+tsx
+esbuild
+knip
+
+# Test-runner skip directives referenced by the no-skip-tests Semgrep rule
+# (codespell otherwise "corrects" xdescribe -> describe)
+xdescribe

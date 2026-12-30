@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.vite/
+*.tsbuildinfo
+*.tgz
+
+# Test artifacts
+coverage/
+test-results/
+playwright-report/
+playwright/.cache/
+blob-report/
+reports/
+
+# Logs
+npm-debug.log*
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# macOS
+.DS_Store
+
+# Generated runtime data (e.g. local workspace.sqlite)
+data/
+
+# Local environment
+.env
+.env.*
+
+# Local authoring & agent workspace
+AGENTS.md
+scratch/
+.claude/
+.impeccable/
+.omx/

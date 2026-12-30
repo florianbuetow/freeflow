@@ -1,0 +1,41 @@
+{
+  "nodes": [
+    {
+      "id": "request",
+      "type": "input",
+      "position": { "x": 20, "y": 40 },
+      "data": { "label": "Incoming request", "color": "#9971bd" },
+      "width": 165,
+      "height": 60,
+      "sourcePosition": "right"
+    },
+    {
+      "id": "review",
+      "position": { "x": 275, "y": 40 },
+      "data": { "label": "Review", "color": "#6488b7" },
+      "width": 145,
+      "height": 60,
+      "sourcePosition": "right",
+      "targetPosition": "left"
+    },
+    {
+      "id": "publish",
+      "type": "output",
+      "position": { "x": 515, "y": 40 },
+      "data": { "label": "Publish", "color": "#67977c" },
+      "width": 140,
+      "height": 60,
+      "targetPosition": "left"
+    }
+  ],
+  "edges": [
+    { "id": "request-review", "source": "request", "target": "review" },
+    {
+      "id": "review-publish",
+      "source": "review",
+      "target": "publish",
+      "label": "Approved"
+    }
+  ],
+  "viewport": { "x": 0, "y": 0, "zoom": 1 }
+}

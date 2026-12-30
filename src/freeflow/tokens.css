@@ -1,0 +1,114 @@
+/* Shared by the app, standalone examples and the published canvas stylesheet. */
+:where(:root) {
+  color-scheme: light;
+}
+
+/* Resolve scheme-dependent values at each theme boundary, including in
+   builds where light-dark() is compiled to custom properties. */
+:root,
+:where(.freeflow, .ff-world-canvas, .wf-editor):is(.light, .dark, .system),
+.ff-fs-root,
+.ff-fs-fullpage,
+.ff-fs-portal,
+.ff-portal {
+  --ff-font-sans: Inter, system-ui, sans-serif;
+  --ff-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  --ff-text-xs: 11px;
+  --ff-text-sm: 12px;
+  --ff-space-1: 4px;
+  --ff-space-2: 8px;
+  --ff-space-3: 12px;
+  --ff-space-4: 16px;
+  --ff-radius-sm: 6px;
+  --ff-radius-md: 10px;
+  --ff-radius-lg: 14px;
+  --ff-canvas: light-dark(#f8fafc, #0f172a);
+  --ff-surface: light-dark(#fff, #162033);
+  --ff-surface-subtle: light-dark(#f8fafc, #1e293b);
+  --ff-surface-hover: light-dark(#eef2f7, #26354d);
+  --ff-text: light-dark(#172033, #f1f5f9);
+  --ff-text-muted: light-dark(#526174, #b6c4d6);
+  --ff-text-subtle: light-dark(#64748b, #94a3b8);
+  --ff-border: light-dark(#dce3ee, #334155);
+  --ff-border-strong: light-dark(#b9c5d8, #52647e);
+  --ff-accent: light-dark(#4f46e5, #a5b4fc);
+  --ff-accent-soft: light-dark(#eef2ff, #30395e);
+  --ff-accent-contrast: light-dark(#fff, #0f172a);
+  --ff-focus-ring: var(--ff-accent);
+  --ff-selection-ring: 0 0 0 3px
+    color-mix(in srgb, var(--ff-accent) 24%, transparent);
+  --ff-shadow-node: 0 2px 8px light-dark(rgb(15 23 42 / 8%), rgb(2 6 23 / 45%));
+  --ff-shadow-panel: 0 8px 22px
+    light-dark(rgb(15 23 42 / 12%), rgb(2 6 23 / 55%));
+  --ff-grid-color: light-dark(#cbd5e1, #334155);
+  --ff-grid-dots: radial-gradient(
+    circle,
+    var(--ff-grid-color) 1px,
+    transparent 1.1px
+  );
+  --ff-grid-gap: 20px;
+  --ff-edge-stroke: light-dark(#94a3b8, #9aaec8);
+  --ff-edge-width: 2px;
+  --ff-handle-size: 8px;
+  --ff-status-idle: var(--ff-text-subtle);
+  --ff-status-running: light-dark(#1d4ed8, #93c5fd);
+  --ff-status-waiting: light-dark(#92400e, #fbbf24);
+  --ff-status-completed: light-dark(#047857, #6ee7b7);
+  --ff-status-failed: light-dark(#b91c1c, #fca5a5);
+  --ff-status-frozen: light-dark(#0369a1, #7dd3fc);
+  --ff-port-any: var(--ff-text-subtle);
+  --ff-port-text: var(--ff-accent);
+  --ff-port-number: light-dark(#0284c7, #38bdf8);
+  --ff-port-json: light-dark(#dc2626, #f87171);
+  --ff-port-table: light-dark(#db2777, #f472b6);
+  --ff-port-model: light-dark(#9333ea, #c084fc);
+  --ff-port-tool: light-dark(#0891b2, #22d3ee);
+  --ff-port-error: light-dark(#ea580c, #fb923c);
+}
+
+:where(.freeflow, .ff-world-canvas, .wf-editor).system {
+  color-scheme: light dark;
+}
+:where(.freeflow, .ff-world-canvas, .wf-editor).light,
+.ff-fs-root[data-theme='light'],
+:is(.ff-portal, .ff-fs-portal)[data-ff-theme='light'] {
+  color-scheme: light;
+}
+:where(.freeflow, .ff-world-canvas, .wf-editor).dark,
+.ff-fs-root[data-theme='dark'],
+:is(.ff-portal, .ff-fs-portal)[data-ff-theme='dark'],
+.ff-fs-fullpage:has(.ff-fs-root[data-theme='dark']) {
+  color-scheme: dark;
+}
+
+:is(.ff-typed-handle, .ff-fs-handle)[data-port-type='any'] {
+  --ff-port-color: var(--ff-port-any);
+}
+
+:is(.ff-typed-handle, .ff-fs-handle)[data-port-type='text'] {
+  --ff-port-color: var(--ff-port-text);
+}
+
+:is(.ff-typed-handle, .ff-fs-handle)[data-port-type='number'] {
+  --ff-port-color: var(--ff-port-number);
+}
+
+:is(.ff-typed-handle, .ff-fs-handle)[data-port-type='json'] {
+  --ff-port-color: var(--ff-port-json);
+}
+
+:is(.ff-typed-handle, .ff-fs-handle)[data-port-type='table'] {
+  --ff-port-color: var(--ff-port-table);
+}
+
+:is(.ff-typed-handle, .ff-fs-handle)[data-port-type='model'] {
+  --ff-port-color: var(--ff-port-model);
+}
+
+:is(.ff-typed-handle, .ff-fs-handle)[data-port-type='tool'] {
+  --ff-port-color: var(--ff-port-tool);
+}
+
+:is(.ff-typed-handle, .ff-fs-handle)[data-port-type='error'] {
+  --ff-port-color: var(--ff-port-error);
+}

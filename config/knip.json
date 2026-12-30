@@ -1,0 +1,16 @@
+{
+  "entry": [
+    "src/**/*.test.{ts,tsx}",
+    "e2e/**/*.spec.ts",
+    "src/freeflow/index.ts",
+    "src/ui/index.ts",
+    "src/flow-studio/index.ts",
+    "src/cli/index.ts",
+    "src/server/main.ts"
+  ],
+  "project": ["src/**/*.{ts,tsx}", "e2e/**/*.ts"],
+  "ignoreDependencies": ["dependency-cruiser", "prettier"],
+  "vite": { "config": ["config/vite.config.ts"] },
+  "vitest": { "config": ["config/vitest.config.ts"] },
+  "playwright": { "config": ["config/playwright.config.ts"] }
+}

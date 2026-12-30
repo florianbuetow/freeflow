@@ -1,0 +1,144 @@
+.ff-demo-frame {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  background: var(--ff-surface);
+  color: var(--ff-text);
+}
+
+.ff-demo-frame__bar,
+.ff-demo-frame__description {
+  flex: none;
+  border-bottom: 1px solid var(--ff-border);
+}
+
+.ff-demo-frame__bar {
+  display: flex;
+  min-height: 58px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 20px;
+  background: var(--ff-surface-subtle);
+}
+
+.ff-demo-frame__actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 14px;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.ff-demo-frame__actions a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ff-demo-frame__actions a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.ff-demo-frame__heading span {
+  color: var(--ff-accent);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.ff-demo-frame__heading h2 {
+  margin: 3px 0 0;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.ff-demo-frame__description {
+  padding: 10px 20px;
+  margin: 0;
+  color: var(--ff-text-muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.ff-demo-frame__content {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.ff-demo-frame__content > * {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Shared spacing for the controls below the description. */
+.ff-demo-frame__content
+  :is(
+    .wf-header,
+    .editor-head,
+    .graph-demo__toolbar,
+    .graph-demo__controls,
+    .pointer-note,
+    .distinct-demo > output,
+    .distinct-floating > output,
+    .example-action,
+    .validation-bar,
+    .inline-control,
+    .style-controls,
+    .test-runner,
+    .traffic-toolbar,
+    .distinct-demo__bar,
+    .essentials-toolbar
+  ) {
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  min-height: 48px;
+  height: auto;
+  padding: 8px 20px;
+  gap: 10px;
+  border-bottom: 1px solid var(--ff-border);
+  background: var(--ff-surface);
+  color: var(--ff-text);
+  font: 500 13px/1.45 var(--ff-font-sans);
+}
+.ff-demo-frame__content .wf-header > :is(a, h1) {
+  display: none;
+}
+.ff-demo-frame__content :is(.example-action, .graph-demo__toolbar) p {
+  margin: 0;
+  color: var(--ff-text-muted);
+  font: inherit;
+}
+@media (max-width: 640px) {
+  .ff-demo-frame__bar {
+    padding-inline: 12px;
+  }
+  .ff-demo-frame__actions {
+    flex-direction: column-reverse;
+    align-items: end;
+    gap: 6px;
+  }
+  .ff-demo-frame__heading h2 {
+    font-size: 18px;
+  }
+  .ff-demo-frame__description {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+}

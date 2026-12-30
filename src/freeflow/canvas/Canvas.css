@@ -1,0 +1,609 @@
+.flow-canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 480px;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  background: var(--ff-canvas);
+  color: var(--ff-text);
+  outline: none;
+}
+.flow-canvas:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--ff-focus-ring);
+}
+.flow-canvas--pan,
+.flow-canvas--pannable {
+  cursor: grab;
+}
+.flow-canvas--pan:active,
+.flow-canvas--pannable:active,
+.flow-canvas--panning {
+  cursor: grabbing;
+}
+
+.flow-canvas__grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: var(--ff-grid-dots);
+}
+
+.flow-canvas__surface,
+.flow-canvas > button.flow-canvas__surface,
+.flow-canvas > button.flow-canvas__surface:hover:enabled {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  cursor: inherit;
+}
+.flow-canvas__surface:focus-visible {
+  outline: 2px solid var(--ff-focus-ring);
+  outline-offset: -2px;
+}
+
+.flow-canvas__scene {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.flow-canvas__edges {
+  position: absolute;
+  inset: 0;
+  width: 10000px;
+  height: 10000px;
+  overflow: visible;
+}
+.flow-canvas__reconnect-overlay {
+  position: absolute;
+  z-index: 6;
+  inset: 0;
+  width: 10000px;
+  height: 10000px;
+  overflow: visible;
+  pointer-events: none;
+}
+.flow-canvas__edges marker path {
+  fill: context-stroke;
+}
+.flow-edge {
+  fill: none;
+  stroke: var(--ff-edge-stroke);
+  stroke-width: var(--ff-edge-width);
+  pointer-events: none;
+}
+.flow-edge__hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 16;
+  cursor: pointer;
+  pointer-events: stroke;
+}
+.flow-canvas__edges .freeflow__edge:is(:hover, .is-selected) {
+  --ff-edge-stroke: var(--ff-accent);
+  --ff-edge-width: 2.5px;
+}
+.flow-edge__label {
+  fill: var(--ff-text-muted);
+  font: 550 var(--ff-text-xs) var(--ff-font-sans);
+}
+.flow-edge__editable {
+  pointer-events: auto;
+  cursor: text;
+}
+.flow-edge--preview {
+  stroke: var(--ff-accent);
+  stroke-dasharray: 6 4;
+}
+.freeflow__edge-path--animated {
+  stroke-dasharray: 6 5;
+  animation: freeflow-edge-dash 0.7s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .freeflow__edge-path--animated {
+    animation: none;
+  }
+}
+@keyframes freeflow-edge-dash {
+  to {
+    stroke-dashoffset: -11;
+  }
+}
+.flow-edge__endpoint,
+.flow-edge__control {
+  fill: var(--ff-surface);
+  stroke: var(--ff-accent);
+  stroke-width: 2;
+  cursor: crosshair;
+  pointer-events: all;
+}
+.flow-edge__control {
+  fill: var(--ff-accent);
+}
+.flow-edge__endpoint.is-active {
+  fill: var(--ff-accent);
+}
+.flow-edge__input {
+  width: 116px;
+  box-sizing: border-box;
+  border: 1px solid var(--ff-accent);
+  border-radius: 7px;
+  background: var(--ff-surface);
+  color: var(--ff-text);
+  padding: 6px 8px;
+  font: 12px var(--ff-font-sans);
+}
+
+.flow-node {
+  position: absolute;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--ff-space-3);
+  padding: var(--ff-space-3) var(--ff-space-4);
+  border: 1px solid var(--ff-border);
+  border-radius: var(--ff-radius-md);
+  background: var(--ff-surface);
+  color: var(--ff-text);
+  box-shadow: var(--ff-shadow-node);
+  cursor: grab;
+  pointer-events: auto;
+}
+.flow-node:where(:hover) {
+  border-color: var(--ff-border-strong);
+}
+.flow-node:active {
+  cursor: grabbing;
+}
+.flow-node__body {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: grab;
+}
+.flow-node__visual {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  gap: 12px;
+  pointer-events: auto;
+  user-select: none;
+}
+.imported-label {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  inset: 0;
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: inherit;
+  font-size: 13px;
+  white-space: nowrap;
+}
+/* Imported ports are positioned against the node's own border box (1px border). */
+.flow-node:has(> .flow-node__visual > .imported-label) {
+  margin: 0;
+  padding: 0;
+}
+.flow-node__visual:has(> .imported-label) {
+  position: absolute;
+  inset: -1px;
+  width: auto;
+  height: auto;
+}
+.flow-node.is-selected {
+  border-color: var(--ff-accent);
+  box-shadow: var(--ff-selection-ring), var(--ff-shadow-node);
+}
+/* Measured cards own their surface and selection feedback. */
+.flow-node:has([data-measure-node]) {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.flow-node--group {
+  background: color-mix(in srgb, var(--ff-accent-soft) 70%, transparent);
+  border-style: dashed;
+  box-shadow: none;
+}
+.flow-node--note {
+  background: #fffbeb;
+  transform: rotate(-1deg);
+}
+.flow-node--drawing {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.flow-node--rectangle {
+  padding: 0;
+  overflow: hidden;
+  border-color: var(--node-accent);
+  background: color-mix(in srgb, var(--node-accent) 16%, white);
+  box-shadow: none;
+}
+.flow-node__drawing {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.flow-node__drawing path {
+  fill: var(--node-accent);
+}
+.flow-node__rectangle {
+  width: 100%;
+  height: 100%;
+  background: color-mix(in srgb, var(--node-accent) 18%, white);
+}
+
+.flow-node__icon {
+  display: grid;
+  flex: 0 0 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 9px;
+  color: color-mix(in srgb, var(--node-accent) 76%, var(--ff-text));
+  background: color-mix(in srgb, var(--node-accent) 12%, white);
+  font: 700 12px/1 var(--ff-font-sans);
+}
+.flow-node__content {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.2;
+}
+.flow-node__content strong {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--ff-text);
+  font: 650 13px var(--ff-font-sans);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.flow-node__content span {
+  margin-top: 5px;
+  color: var(--ff-text-subtle);
+  font: 600 9px var(--ff-font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+:is(.flow-handle, .freeflow__handle) {
+  position: absolute;
+  z-index: 5;
+}
+/* Only the visible dot shrinks. Keep the larger drag target even when occupied. */
+.ff-connector {
+  box-sizing: border-box;
+  width: var(--ff-handle-size);
+  height: var(--ff-handle-size);
+  min-width: 0;
+  min-height: 0;
+  flex: none;
+  padding: 0;
+  border: 1px solid var(--ff-surface);
+  border-radius: 50%;
+  background: var(--ff-port-color, var(--ff-text-subtle));
+  box-shadow: none;
+  cursor: crosshair;
+}
+button.ff-connector::after {
+  content: '';
+  position: absolute;
+  inset: -7px;
+  border-radius: inherit;
+}
+.ff-connector:not([data-connected='true']):enabled:is(
+    :hover,
+    :active,
+    .is-active,
+    [data-connecting]
+  ) {
+  background: var(--ff-port-color, var(--ff-accent));
+}
+.ff-connector:disabled {
+  cursor: not-allowed;
+}
+/* Leave the arrow tip visible through the ring, even on direct hover. */
+.ff-connector[data-connected='true'] {
+  opacity: 0;
+  border: 2px solid var(--ff-port-color, var(--ff-accent));
+}
+.ff-connector[data-connected='true']:hover {
+  opacity: 1;
+  background: transparent;
+}
+circle.ff-connector {
+  r: calc(var(--ff-handle-size) / 2);
+  fill: var(--ff-port-color, var(--ff-text-subtle));
+  stroke: var(--ff-surface);
+  stroke-width: 1;
+  pointer-events: all;
+}
+circle.ff-connector[data-connected='true']:hover {
+  fill: transparent;
+  stroke: var(--ff-port-color, var(--ff-accent));
+  stroke-width: 2;
+}
+.flow-handle--target:not(.freeflow__handle) {
+  left: 0;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.flow-handle--source:not(.freeflow__handle) {
+  right: 0;
+  top: 50%;
+  transform: translate(50%, -50%);
+}
+.flow-node__resize {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  width: 11px;
+  height: 11px;
+  padding: 0;
+  border: 2px solid var(--ff-surface);
+  border-radius: 2px;
+  background: var(--ff-accent);
+  cursor: nwse-resize;
+  z-index: 4;
+}
+
+.flow-guide {
+  position: absolute;
+  z-index: 10;
+  pointer-events: none;
+  background: #f43f5e;
+  opacity: 0.7;
+}
+.flow-guide--vertical {
+  top: -5000px;
+  bottom: -5000px;
+  width: 1px;
+}
+.flow-guide--horizontal {
+  left: -5000px;
+  right: -5000px;
+  height: 1px;
+}
+.flow-marquee {
+  position: absolute;
+  z-index: 15;
+  border: 1px solid var(--ff-accent);
+  background: rgba(99, 102, 241, 0.1);
+  pointer-events: none;
+}
+.flow-context-menu {
+  position: fixed;
+  z-index: 40;
+  display: grid;
+  min-width: 128px;
+  padding: 5px;
+  border: 1px solid var(--ff-border);
+  border-radius: 9px;
+  background: var(--ff-surface);
+  box-shadow: var(--ff-shadow-panel);
+}
+.flow-context-menu button {
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ff-text);
+  font: 500 12px var(--ff-font-sans);
+  text-align: left;
+  cursor: pointer;
+}
+.flow-context-menu button:hover {
+  background: var(--ff-surface-hover);
+  color: var(--ff-accent);
+}
+.flow-context-menu__label {
+  padding: 6px 10px 3px;
+  color: var(--ff-text-muted);
+  font: 650 10px var(--ff-font-sans);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.flow-context-menu__divider {
+  border: 0;
+  height: 1px;
+  margin: 5px 4px;
+  background: var(--ff-border);
+}
+.flow-context-menu__row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 4px;
+}
+.flow-context-menu__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 8px;
+  border: 1px solid var(--ff-border);
+  border-radius: 6px;
+  color: var(--ff-text);
+}
+.flow-context-menu__icon:hover {
+  border-color: var(--ff-accent);
+  background: var(--ff-accent-soft);
+  color: var(--ff-accent);
+}
+.flow-context-menu__swatches {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 6px 5px;
+}
+.flow-context-menu .flow-context-menu__swatch {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 50%;
+}
+.flow-context-menu .flow-context-menu__swatch--border {
+  background: var(--ff-surface);
+  border-width: 3px;
+}
+.flow-context-menu .flow-context-menu__swatch:hover {
+  transform: scale(1.12);
+}
+.flow-node__label-input {
+  width: 100%;
+  max-width: 100%;
+  padding: 2px 6px;
+  border: 1px solid var(--ff-accent);
+  border-radius: 5px;
+  background: var(--ff-surface);
+  color: var(--ff-text);
+  font: inherit;
+  text-align: center;
+  user-select: text;
+}
+
+.flow-controls {
+  position: absolute;
+  z-index: 20;
+  left: 12px;
+  bottom: 12px;
+}
+.flow-controls,
+.freeflow__controls {
+  display: flex;
+  align-items: stretch;
+  min-inline-size: 0;
+  border: 1px solid var(--ff-border);
+  border-radius: var(--ff-radius-md);
+  background: var(--ff-surface);
+  color: var(--ff-text);
+  box-shadow: var(--ff-shadow-panel);
+}
+:is(.flow-controls, .freeflow__controls) > button {
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ff-radius-sm);
+  background: transparent;
+  color: inherit;
+  font: 500 16px/1 var(--ff-font-sans);
+}
+:is(.flow-controls, .freeflow__controls) > button:hover:enabled {
+  background: var(--ff-surface-hover);
+  color: var(--ff-accent);
+}
+:is(.flow-controls, .freeflow__controls) > button[aria-pressed='true'] {
+  background: var(--ff-accent-soft);
+  color: var(--ff-accent);
+}
+.flow-zoom {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  padding-inline: var(--ff-space-1);
+  border-left: 1px solid var(--ff-border);
+  color: var(--ff-text-muted);
+  font: 600 var(--ff-text-xs) var(--ff-font-sans);
+  font-variant-numeric: tabular-nums;
+}
+.flow-minimap {
+  position: absolute;
+  z-index: 20;
+  right: 18px;
+  bottom: 18px;
+  width: 150px;
+  height: 92px;
+  cursor: crosshair;
+  pointer-events: auto;
+}
+.flow-minimap,
+.freeflow__minimap {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--ff-border);
+  border-radius: var(--ff-radius-md);
+  background: var(--ff-surface);
+  box-shadow: var(--ff-shadow-panel);
+  padding: 0;
+}
+.flow-minimap span {
+  position: absolute;
+  min-width: 6px;
+  min-height: 4px;
+  border-radius: 2px;
+  opacity: 0.65;
+}
+
+@media (max-width: 700px) {
+  .flow-minimap {
+    width: 100px;
+    height: 64px;
+  }
+}
+.freeflow__attribution {
+  font: 10px/1.2 var(--ff-font-sans);
+  color: var(--ff-text-muted);
+  background: var(--ff-surface);
+  padding: 2px 4px;
+}
+.freeflow .flow-node:focus-visible,
+.freeflow__edge:focus-visible {
+  outline: 2px solid var(--ff-focus-ring);
+}
+.freeflow__screen-reader {
+  position: absolute;
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+  clip-path: inset(100%);
+  white-space: nowrap;
+  pointer-events: none;
+}
+fieldset.flow-node {
+  min-inline-size: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+.freeflow__node-content {
+  max-width: 100%;
+  width: 100%;
+  position: relative;
+}
+.freeflow .flow-node:has(.freeflow__node-content) > .flow-node__body {
+  z-index: 0;
+}
+.freeflow__node-content button,
+.freeflow__node-content input,
+.freeflow__node-content select,
+.freeflow__node-content textarea {
+  pointer-events: auto;
+}

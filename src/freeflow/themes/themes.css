@@ -1,0 +1,1050 @@
+/* Freeflow theme layer: stage, connectors, controls, themed primitives, and preset rules */
+.ff-theme {
+  width: 100%;
+  height: 100%;
+  font-family: var(--ff-th-font-body);
+  color: var(--ff-th-card-fg);
+}
+
+.ff-theme .flow-canvas,
+.freeflow.ff-theme .flow-canvas {
+  background: var(--ff-th-stage-bg);
+  color: var(--ff-th-card-fg);
+  font-family: var(--ff-th-font-body);
+}
+
+/* Connectors & markers */
+.ff-theme .flow-edge,
+.ff-theme .freeflow__edge-path,
+.ff-theme .freeflow__connection-path,
+.freeflow.ff-theme .freeflow__edge-path,
+.freeflow.ff-theme .freeflow__connection-path {
+  stroke: var(--ff-th-wire-stroke);
+  stroke-width: var(--ff-th-wire-width);
+}
+
+.ff-theme .freeflow__edge.is-selected .freeflow__edge-path,
+.ff-theme .freeflow__edge:hover .freeflow__edge-path,
+.freeflow.ff-theme .freeflow__edge.is-selected .freeflow__edge-path,
+.freeflow.ff-theme .freeflow__edge:hover .freeflow__edge-path {
+  stroke: var(--ff-th-brand);
+}
+
+.ff-theme .freeflow__edge.dashed .freeflow__edge-path,
+.freeflow.ff-theme .freeflow__edge.dashed .freeflow__edge-path {
+  stroke-dasharray: 6 4;
+}
+
+.ff-theme .freeflow__edge-path--animated,
+.freeflow.ff-theme .freeflow__edge-path--animated {
+  stroke-dasharray: var(--ff-th-wire-dash, 6 4);
+  animation: ff-wire-flow 0.6s linear infinite;
+}
+
+.ff-theme.ff-theme--animate-explicit .freeflow__edge-path--animated,
+.ff-theme--animate-explicit .freeflow__edge-path--animated {
+  animation: ff-wire-flow 0.6s linear infinite !important;
+}
+
+@keyframes ff-wire-flow {
+  from {
+    stroke-dashoffset: 12;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.ff-theme .freeflow__edge-textbg,
+.freeflow.ff-theme .freeflow__edge-textbg {
+  fill: var(--ff-th-tag-bg);
+}
+
+.ff-theme .freeflow__edge-text,
+.freeflow.ff-theme .freeflow__edge-text {
+  fill: var(--ff-th-tag-fg);
+  font: 600 11px var(--ff-th-font-body);
+}
+
+.ff-theme .flow-canvas__edges marker path,
+.freeflow.ff-theme .flow-canvas__edges marker path {
+  fill: var(--ff-th-wire-stroke);
+  stroke: var(--ff-th-wire-stroke);
+}
+
+/* Ports, controls, minimap, attribution */
+.ff-theme .freeflow__handle,
+.freeflow.ff-theme .freeflow__handle {
+  width: var(--ff-th-port-size, 8px);
+  height: var(--ff-th-port-size, 8px);
+  background: var(--ff-th-port-bg);
+  border: var(--ff-th-port-border);
+  border-radius: var(--ff-th-port-radius);
+}
+
+.ff-theme .freeflow__controls,
+.freeflow.ff-theme .freeflow__controls {
+  background: var(--ff-th-card-bg);
+  box-shadow: var(--ff-th-card-elevation);
+  border: var(--ff-th-card-stroke-w) solid var(--ff-th-card-stroke);
+  border-radius: var(--ff-th-card-radius);
+  overflow: hidden;
+}
+
+.ff-theme .freeflow__controls button,
+.freeflow.ff-theme .freeflow__controls button {
+  background: var(--ff-th-card-bg);
+  border-bottom: 1px solid var(--ff-th-card-stroke);
+  color: var(--ff-th-card-fg);
+  width: 32px;
+  height: 32px;
+}
+
+.ff-theme .freeflow__minimap,
+.freeflow.ff-theme .freeflow__minimap {
+  background: var(--ff-th-card-bg);
+  border: var(--ff-th-card-stroke-w) solid var(--ff-th-card-stroke);
+  border-radius: var(--ff-th-card-radius);
+  box-shadow: var(--ff-th-card-elevation);
+  overflow: hidden;
+}
+
+.ff-theme .freeflow__attribution,
+.freeflow.ff-theme .freeflow__attribution {
+  background: transparent;
+  color: var(--ff-th-card-muted, var(--ff-th-card-fg));
+  opacity: 0.85;
+}
+
+/* Freeflow themed card primitive */
+.ff-themed-node {
+  --ff-role: var(--ff-th-role-target, var(--ff-accent));
+  position: relative;
+}
+
+.ff-themed-card {
+  width: 236px;
+  background: var(--ff-th-card-bg, var(--ff-surface));
+  color: var(--ff-th-card-fg, var(--ff-text));
+  border: var(--ff-th-card-stroke-w, 1px) solid
+    var(--ff-th-card-stroke, var(--ff-border));
+  border-radius: var(--ff-th-card-radius, var(--ff-radius-md));
+  box-shadow: var(--ff-th-card-elevation, var(--ff-shadow-node));
+  padding: 12px 13px;
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease,
+    transform 140ms ease;
+}
+
+.is-selected .ff-themed-card,
+.ff-themed-card:hover {
+  border-color: var(--ff-th-brand, var(--ff-accent));
+}
+
+.is-selected .ff-themed-card {
+  box-shadow:
+    var(--ff-th-card-elevation, var(--ff-shadow-node)),
+    0 0 0 3px
+      color-mix(in srgb, var(--ff-th-brand, var(--ff-accent)) 22%, transparent);
+}
+
+.ff-themed-card__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ff-themed-card__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.ff-themed-card__icon {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--ff-th-glyph-radius, 6px);
+  border: var(--ff-th-glyph-border, none);
+  background: color-mix(
+    in srgb,
+    var(--ff-role) var(--ff-th-glyph-tint, 14%),
+    var(--ff-th-card-bg, var(--ff-surface))
+  );
+  color: var(--ff-th-glyph-fg, var(--ff-role));
+}
+
+.ff-themed-card__icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.ff-themed-card__title {
+  margin: 0;
+  font-family: var(--ff-th-font-head, var(--ff-font-sans));
+  font-weight: var(--ff-th-head-weight, 600);
+  font-size: 13px;
+  line-height: 1.25;
+  letter-spacing: var(--ff-th-head-tracking, 0);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ff-themed-card__sub {
+  margin: 2px 0 0;
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--ff-th-card-muted, var(--ff-text-muted));
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ff-themed-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--ff-th-card-divider, var(--ff-border));
+  font-size: 11px;
+  color: var(--ff-th-card-muted, var(--ff-text-muted));
+}
+
+.ff-themed-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: var(--ff-th-chip-radius, 999px);
+  font-weight: 600;
+  background: color-mix(
+    in srgb,
+    var(--ff-badge) 14%,
+    var(--ff-th-card-bg, var(--ff-surface))
+  );
+  color: color-mix(in srgb, var(--ff-badge) 78%, var(--ff-th-chip-fg, #0f172a));
+}
+
+.ff-themed-pill::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--ff-badge);
+}
+
+/* Freeflow themed decision diamond */
+.ff-themed-decision {
+  position: relative;
+  width: 124px;
+  height: 124px;
+  display: grid;
+  place-items: center;
+  color: var(--ff-th-card-fg, var(--ff-text));
+}
+
+.ff-themed-decision__diamond {
+  position: absolute;
+  inset: 18px;
+  transform: rotate(45deg);
+  background: color-mix(
+    in srgb,
+    var(--ff-role) var(--ff-th-gate-tint, 18%),
+    var(--ff-th-card-bg, var(--ff-surface))
+  );
+  border: var(--ff-th-card-stroke-w, 1px) solid
+    var(--ff-th-card-stroke, var(--ff-border));
+  border-radius: var(--ff-th-gate-radius, 6px);
+  box-shadow: var(--ff-th-card-elevation, var(--ff-shadow-node));
+}
+
+.is-selected .ff-themed-decision__diamond {
+  border-color: var(--ff-th-brand, var(--ff-accent));
+}
+
+.ff-themed-decision__label {
+  position: relative;
+  max-width: 74px;
+  text-align: center;
+  font-family: var(--ff-th-font-head, var(--ff-font-sans));
+  font-weight: var(--ff-th-head-weight, 600);
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+/* Freeflow themed swimlane container */
+.ff-theme .freeflow__node-themedCard,
+.ff-theme .freeflow__node-themedDecision,
+.ff-theme .freeflow__node-themedLane,
+.ff-theme .freeflow__node-themedNote {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}
+
+.ff-theme .freeflow__node-themedLane .flow-node__visual,
+.ff-theme .freeflow__node-themedLane .freeflow__node-content {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  width: 100%;
+  height: 100%;
+}
+
+.ff-themed-lane {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  box-sizing: border-box;
+  background: var(--ff-th-group-bg, transparent);
+  border: var(--ff-th-group-stroke-w, 1px)
+    var(--ff-th-group-stroke-style, solid)
+    var(--ff-th-group-stroke, var(--ff-border));
+  border-radius: var(--ff-th-group-radius, 12px);
+}
+
+.ff-themed-lane__title {
+  display: inline-block;
+  margin: 10px 12px;
+  font-family: var(--ff-th-font-head, var(--ff-font-sans));
+  font-weight: var(--ff-th-group-weight, 600);
+  font-size: 12px;
+  line-height: 1.1;
+  color: var(--ff-th-group-fg, var(--ff-text-muted));
+  letter-spacing: var(--ff-th-group-tracking, 0);
+  text-transform: var(--ff-th-group-transform, none);
+  background: var(--ff-th-group-pill-bg, transparent);
+  padding: var(--ff-th-group-pill-pad, 0);
+  border-radius: var(--ff-th-chip-radius, 999px);
+}
+
+.freeflow__node-themedLane {
+  z-index: -1;
+}
+
+/* Freeflow themed callout / sticky note */
+.ff-themed-note {
+  width: 256px;
+  padding: 13px 15px;
+  background: var(--ff-th-callout-bg, #fef7d6);
+  color: var(--ff-th-callout-fg, #3e381e);
+  border: var(--ff-th-callout-border, 1px solid #eedf9e);
+  border-radius: var(--ff-th-callout-radius, 10px);
+  box-shadow: var(--ff-th-callout-elevation, var(--ff-shadow-node));
+  font-size: 12.5px;
+  line-height: 1.45;
+  transform: rotate(var(--ff-th-callout-tilt, 0deg));
+}
+
+.ff-themed-note__title {
+  margin: 0 0 4px;
+  font-family: var(--ff-th-font-head, var(--ff-font-sans));
+  font-weight: var(--ff-th-head-weight, 600);
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+.ff-themed-note__copy {
+  margin: 0;
+}
+
+/* Universal theming across native demos, UI primitives, workflow editor, and SVG stages */
+.ff-theme .freeflow__node,
+.freeflow.ff-theme .freeflow__node {
+  font-family: var(--ff-th-font-body);
+}
+
+.ff-theme .flow-node {
+  --ff-role: var(--ff-th-role-task, var(--ff-th-brand));
+}
+.ff-theme .flow-node[data-graph-role='source'],
+.ff-theme .flow-node--input {
+  --ff-role: var(--ff-th-role-trigger, var(--ff-th-brand));
+}
+.ff-theme .flow-node[data-graph-role='accent'],
+.ff-theme .flow-node--decision {
+  --ff-role: var(
+    --ff-th-role-worker,
+    var(--ff-th-role-gate, var(--ff-th-brand))
+  );
+}
+.ff-theme .flow-node--output {
+  --ff-role: var(
+    --ff-th-role-worker,
+    var(--ff-th-role-target, var(--ff-th-brand))
+  );
+}
+.ff-theme .flow-node--database {
+  --ff-role: var(--ff-th-role-data, var(--ff-th-brand));
+}
+
+:where(
+  .ff-theme
+    .flow-node:not(.freeflow__node-themedCard):not(
+      .freeflow__node-themedDecision
+    ):not(.freeflow__node-themedLane):not(.freeflow__node-themedNote):not(
+      .flow-node--group
+    ):not(.flow-node--drawing):not(.flow-node--note):not(:has(.ff-fs-node)):not(
+      :has(.ff-ui-base-node)
+    ):not(:has(.editable-shape)):not(:has(.grouping-container))
+),
+:where(.ff-theme .ff-fs-node) {
+  background: var(--ff-th-card-bg, var(--ff-surface));
+  color: var(--ff-th-card-fg, var(--ff-text));
+  border: var(--ff-th-card-stroke-w, 1px) solid
+    var(--ff-th-card-stroke, var(--ff-border));
+  border-radius: var(--ff-th-card-radius, var(--ff-radius-md));
+  box-shadow: var(--ff-th-card-elevation, var(--ff-shadow-node));
+}
+
+.ff-theme .ff-ui-base-node,
+.ff-theme .ff-ui-edge-catalog,
+.ff-theme .metric-card,
+.ff-theme .drag-handle-demo article,
+.ff-theme .graph-dynamic-layout__node,
+.ff-theme .overlap-card,
+.ff-theme .overlap-card.overlaps,
+.ff-theme .easy-connect-surface,
+.ff-theme .styled-node,
+.ff-theme .distinct-edge-label,
+.ff-theme .graph-editable-edge__insert,
+.ff-theme .ff-demo-pre,
+.ff-theme .overview-dimensions label,
+.ff-theme .wf-editor button.inline-flex {
+  background: var(--ff-th-card-bg, var(--ff-surface));
+  color: var(--ff-th-card-fg, var(--ff-text));
+  border: var(--ff-th-card-stroke-w, 1px) solid
+    var(--ff-th-card-stroke, var(--ff-border));
+  border-radius: var(--ff-th-card-radius, var(--ff-radius-md));
+  box-shadow: var(--ff-th-card-elevation, var(--ff-shadow-node));
+}
+
+.ff-theme .flow-node .graph-tree-node {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: inherit;
+}
+
+.ff-theme .overlap-card.overlaps {
+  border-color: var(--ff-th-brand);
+}
+
+.ff-theme .flow-node__content strong {
+  color: inherit;
+}
+
+.ff-theme .flow-node .imported-label,
+.ff-theme .graph-stage[data-routing] .imported-label {
+  color: var(--ff-th-card-fg);
+  background: var(--ff-th-card-bg);
+}
+
+.ff-theme--sage .flow-node--input .imported-label {
+  color: #ffffff;
+  background: #1c2820;
+}
+
+.ff-theme .flow-node__content span {
+  color: var(--ff-th-card-muted, var(--ff-text-subtle));
+}
+
+.ff-theme .flow-node__icon {
+  border-radius: var(--ff-th-glyph-radius, 8px);
+  border: var(--ff-th-glyph-border, none);
+  background: color-mix(
+    in srgb,
+    var(--ff-role, var(--ff-th-brand)) var(--ff-th-glyph-tint, 14%),
+    var(--ff-th-card-bg)
+  );
+  color: var(--ff-th-glyph-fg, var(--ff-role, var(--ff-th-brand)));
+}
+
+/* Decision diamond accent on native & Flow Studio decision nodes */
+.ff-theme .ff-fs-node[data-node-type='decision'],
+.ff-theme .flow-node--decision {
+  background: color-mix(
+    in srgb,
+    var(--ff-th-role-gate, var(--ff-th-brand)) var(--ff-th-gate-tint, 18%),
+    var(--ff-th-card-bg)
+  );
+  border-radius: var(--ff-th-gate-radius, var(--ff-th-card-radius));
+}
+
+.ff-theme .ff-fs-node[data-node-type='decision'] .ff-fs-node__accent {
+  width: 14px;
+  height: 14px;
+  border-radius: var(--ff-th-gate-radius, 3px);
+  transform: rotate(45deg);
+  background: var(--ff-th-role-gate, var(--ff-th-brand));
+  border: 1.5px solid var(--ff-th-card-stroke);
+}
+
+.ff-theme .flow-node--decision .flow-node__icon {
+  transform: rotate(45deg);
+  border-radius: var(--ff-th-gate-radius, 4px);
+}
+
+.ff-theme .flow-node--decision .flow-node__icon > * {
+  transform: rotate(-45deg);
+}
+
+/* Native & Flow Studio sticky notes */
+.ff-theme .flow-node--note,
+.ff-theme .ff-sticky-note {
+  background: var(--ff-th-callout-bg, #fef7d6);
+  color: var(--ff-th-callout-fg, #3e381e);
+  border: var(--ff-th-callout-border, 1px solid #eedf9e);
+  border-radius: var(--ff-th-callout-radius, 10px);
+  box-shadow: var(--ff-th-callout-elevation, var(--ff-shadow-node));
+  transform: rotate(var(--ff-th-callout-tilt, 0deg));
+}
+
+.ff-theme .flow-node--note :is(strong, span, p),
+.ff-theme .ff-sticky-note :is(strong, span, p, textarea, input) {
+  color: inherit;
+}
+
+.ff-theme .flow-node--group,
+.ff-theme .grouping-container,
+.ff-theme .ff-ui-labeled-group {
+  background: var(--ff-th-group-bg, transparent);
+  color: var(--ff-th-card-fg);
+  border: var(--ff-th-group-stroke-w, 1px)
+    var(--ff-th-group-stroke-style, solid)
+    var(--ff-th-group-stroke, var(--ff-th-card-stroke));
+  border-radius: var(--ff-th-group-radius, var(--ff-th-card-radius));
+}
+
+.ff-theme .flow-node--group > .flow-node__visual > strong,
+.ff-theme .grouping-container > strong {
+  display: inline-block;
+  color: var(--ff-th-group-fg, var(--ff-th-card-fg));
+  background: var(--ff-th-group-pill-bg, transparent);
+  padding: var(--ff-th-group-pill-pad, 0);
+  border-radius: var(--ff-th-chip-radius, 0);
+  font-weight: var(--ff-th-group-weight, 600);
+  letter-spacing: var(--ff-th-group-tracking, 0);
+  text-transform: var(--ff-th-group-transform, none);
+}
+
+.ff-theme .grouping-container > span {
+  color: var(--ff-th-card-muted);
+}
+
+.ff-theme .ff-ui-base-node-header {
+  border-bottom-color: var(--ff-th-card-divider, var(--ff-th-card-stroke));
+  color: var(--ff-th-card-fg);
+}
+
+.ff-theme .ff-ui-base-node-title {
+  font-family: var(--ff-th-font-head, var(--ff-th-font-body));
+  font-weight: var(--ff-th-head-weight, 600);
+  letter-spacing: var(--ff-th-head-tracking, 0);
+  color: var(--ff-th-card-fg);
+}
+
+.ff-theme .ff-ui-base-node-content,
+.ff-theme .ff-ui-base-node-content :is(strong, span, p, label) {
+  color: var(--ff-th-card-fg);
+}
+
+.ff-theme .ff-ui-base-node-footer {
+  border-top-color: var(--ff-th-card-divider, var(--ff-th-card-stroke));
+  color: var(--ff-th-card-muted);
+}
+
+.ff-theme .graph-demo,
+.ff-theme .graph-examples,
+.ff-theme .stage,
+.ff-theme .pointer-demo,
+.ff-theme .hierarchy-demo,
+.ff-theme .stress-demo,
+.ff-theme .stress-demo > svg,
+.ff-theme .edge-workbench > svg,
+.ff-theme .workspace.feature-preview,
+.ff-theme .essentials-body,
+.ff-theme .essentials-body .flow-canvas,
+.ff-theme .wf-editor,
+.ff-theme .ff-ui-demo,
+.ff-theme .ff-ui-section,
+.ff-theme .examples-stage,
+.ff-theme .example-canvas,
+.ff-theme .app-shell,
+.ff-theme .advanced-stage {
+  background: var(--ff-th-stage-bg);
+  color: var(--ff-th-card-fg);
+  font-family: var(--ff-th-font-body);
+}
+
+.ff-theme .graph-demo__toolbar,
+.ff-theme .graph-demo__controls,
+.ff-theme .wf-header,
+.ff-theme .wf-body > aside,
+.ff-theme .ff-fs-palette,
+.ff-theme .ff-fs-properties,
+.ff-theme .essentials-body > aside,
+.ff-theme .graph-render-preview,
+.ff-theme .edge-toolbar,
+.ff-theme .shape-library,
+.ff-theme .topbar,
+.ff-theme .sidebar,
+.ff-theme .editor-head,
+.ff-theme .inline-control,
+.ff-theme .example-action,
+.ff-theme .validation-bar,
+.ff-theme .test-runner,
+.ff-theme .traffic-toolbar,
+.ff-theme .example-result,
+.ff-theme .searchbox,
+.ff-theme .ff-ui-showcase__search-panel,
+.ff-theme .ff-ui-showcase__zoom-panel {
+  background: var(--ff-th-bar-bg);
+  color: var(--ff-th-bar-fg);
+  border-color: var(--ff-th-bar-rule);
+}
+
+.ff-theme
+  :is(.graph-demo__toolbar, .graph-demo__controls, .edge-toolbar)
+  button:not(.flow-canvas__surface):not(.flow-node__body):not(.ff-connector),
+.ff-theme
+  :is(
+    .graph-demo__toolbar,
+    .graph-demo__controls,
+    .edge-toolbar,
+    .examples-stage
+  )
+  select,
+.ff-theme :is(.edge-toolbar, .drag-handle-demo) input,
+.ff-theme .library-row,
+.ff-theme .ff-collapsible-node__toggle,
+.ff-theme .ff-dynamic-ports__add,
+.ff-theme .ff-dynamic-ports__remove {
+  background: var(--ff-th-card-bg);
+  color: var(--ff-th-card-fg);
+  border-color: var(--ff-th-card-stroke);
+}
+
+.ff-theme .tabs {
+  background: var(--ff-th-stage-bg);
+  border-color: var(--ff-th-bar-rule);
+}
+
+.ff-theme .tabs > button {
+  color: var(--ff-th-card-muted);
+  background: transparent;
+}
+
+.ff-theme .tabs > button.active {
+  background: var(--ff-th-card-bg);
+  color: var(--ff-th-card-fg);
+}
+
+.ff-theme .wf-header h1,
+.ff-theme .wf-body > aside h2,
+.ff-theme .wf-zoom output,
+.ff-theme .graph-tree-node > strong,
+.ff-theme .shape-library > summary,
+.ff-theme .graph-demo .shape-library summary,
+.ff-theme .ff-ui-handle,
+.ff-theme .ff-dynamic-ports__name,
+.ff-theme .overview-dimensions label,
+.ff-theme .validation-bar output,
+.ff-theme .example-action p,
+.ff-theme .ports-node small,
+.ff-theme .graph-render-preview p,
+.ff-theme .ff-ui-appendix > div {
+  color: var(--ff-th-card-fg);
+}
+
+.ff-theme .editable-shape__label,
+.ff-theme .editable-shape > input,
+.ff-theme .shape-stage .editable-shape__label,
+.ff-theme .shape-stage .editable-shape > input {
+  color: var(--ff-th-card-fg);
+}
+
+.ff-theme g.work-edge text {
+  fill: var(--ff-th-card-fg);
+}
+
+/* SVG-based example stages */
+.ff-theme .advanced-node rect,
+.ff-theme .advanced-stage rect.node-box {
+  fill: var(--ff-th-card-bg);
+  stroke: var(--ff-th-card-stroke);
+  stroke-width: var(--ff-th-card-stroke-w, 1.5px);
+}
+
+.ff-theme .advanced-node text {
+  fill: var(--ff-th-card-fg);
+  font-family: var(--ff-th-font-body);
+}
+
+.ff-theme .advanced-edge {
+  stroke: var(--ff-th-wire-stroke);
+  stroke-width: var(--ff-th-wire-width);
+}
+
+/* Line grid styles for native Canvas .flow-canvas__grid */
+.ff-theme--violet .flow-canvas__grid,
+.ff-theme--blueprint .flow-canvas__grid,
+.ff-theme--swiss .flow-canvas__grid {
+  background-image:
+    linear-gradient(to right, var(--ff-th-stage-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--ff-th-stage-grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Preset-specific structural styling */
+
+/* Sage: botanical forest / lime / white solid cards with dashed no-arrow wires */
+.ff-theme--sage .ff-themed-card,
+.ff-theme--sage .ff-fs-node {
+  background: var(--ff-role);
+}
+
+.ff-theme--sage
+  .flow-node[data-graph-role='source']:not(.freeflow__node-themedCard):not(
+    .freeflow__node-themedDecision
+  ):not(.freeflow__node-themedLane):not(.freeflow__node-themedNote):not(
+    .flow-node--group
+  ):not(.flow-node--drawing):not(.flow-node--note):not(:has(.ff-fs-node)):not(
+    :has(.editable-shape)
+  ):not(:has(.grouping-container)),
+.ff-theme--sage .flow-node--input {
+  background: #1c2820;
+  color: #ffffff;
+  border-color: #1c2820;
+  box-shadow: 0 3px 0 #9ea994;
+}
+
+.ff-theme--sage
+  .flow-node[data-graph-role='source']:not(.flow-node--group):not(
+    .flow-node--note
+  ):not(:has(.ff-fs-node)):not(:has(.editable-shape))
+  :is(
+    strong,
+    .flow-node__content strong,
+    .freeflow__node-content,
+    .imported-label,
+    .ff-ui-base-node-title,
+    .graph-tree-node > strong
+  ),
+.ff-theme--sage .flow-node--input strong,
+.ff-theme--sage .flow-node--input .flow-node__content strong {
+  color: #ffffff;
+}
+
+.ff-theme--sage
+  .flow-node[data-graph-role='source']:not(.flow-node--group):not(
+    .flow-node--note
+  ):not(:has(.ff-fs-node)):not(:has(.editable-shape))
+  .imported-label,
+.ff-theme--sage .flow-node--input .imported-label {
+  background: #1c2820;
+  color: #ffffff;
+}
+
+.ff-theme--sage
+  .flow-node[data-graph-role='source']:not(.flow-node--group):not(
+    .flow-node--note
+  ):not(:has(.ff-fs-node)):not(:has(.editable-shape))
+  :is(small, .flow-node__kind, .flow-node__content span),
+.ff-theme--sage .flow-node--input small,
+.ff-theme--sage .flow-node--input .flow-node__kind,
+.ff-theme--sage .flow-node--input .flow-node__content span {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.ff-theme--sage
+  .flow-node[data-graph-role='source']:not(.flow-node--group):not(
+    .flow-node--note
+  ):not(:has(.ff-fs-node)):not(:has(.editable-shape))
+  .flow-node__icon,
+.ff-theme--sage .flow-node--input .flow-node__icon {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+.ff-theme--sage
+  .flow-node[data-graph-role='accent']:not(.freeflow__node-themedCard):not(
+    .freeflow__node-themedDecision
+  ):not(.freeflow__node-themedLane):not(.freeflow__node-themedNote):not(
+    .flow-node--group
+  ):not(.flow-node--drawing):not(.flow-node--note):not(:has(.ff-fs-node)):not(
+    :has(.editable-shape)
+  ):not(:has(.grouping-container)),
+.ff-theme--sage .flow-node--decision {
+  background: #d1e695;
+  color: #1c2820;
+  border-color: #a2b865;
+  box-shadow: 0 3px 0 #b2c775;
+}
+
+.ff-theme--sage
+  .flow-node[data-graph-role='accent']:not(.flow-node--group):not(
+    .flow-node--note
+  ):not(:has(.ff-fs-node)):not(:has(.editable-shape))
+  .imported-label {
+  background: #d1e695;
+  color: #1c2820;
+}
+
+.ff-theme--sage
+  .flow-node[data-graph-role='accent']:not(.flow-node--group):not(
+    .flow-node--note
+  ):not(:has(.ff-fs-node)):not(:has(.editable-shape))
+  .flow-node__icon {
+  background: rgba(28, 40, 32, 0.1);
+  color: #1c2820;
+}
+
+.ff-theme--sage .advanced-node:first-of-type rect {
+  fill: #1c2820;
+  stroke: #1c2820;
+}
+
+.ff-theme--sage .advanced-node:first-of-type text {
+  fill: #ffffff;
+}
+
+.ff-theme--sage .advanced-node:last-of-type rect {
+  fill: #d1e695;
+  stroke: #a2b865;
+}
+
+.ff-theme--sage .advanced-node:last-of-type text {
+  fill: #1c2820;
+}
+
+.ff-theme--sage .ff-themed-node[data-kind='trigger'] .ff-themed-card,
+.ff-theme--sage .ff-fs-node[data-kind='trigger'] {
+  color: #ffffff;
+  border-color: #1c2820;
+  box-shadow: 0 3px 0 #9ea994;
+}
+
+.ff-theme--sage .ff-fs-node[data-kind='trigger'] .ff-fs-node__title strong,
+.ff-theme--sage .ff-fs-node[data-kind='trigger'] .ff-fs-node__body {
+  color: #ffffff;
+}
+
+.ff-theme--sage .ff-themed-node[data-kind='trigger'] .ff-themed-card__sub,
+.ff-theme--sage .ff-themed-node[data-kind='trigger'] .ff-themed-card__foot,
+.ff-theme--sage .ff-fs-node[data-kind='trigger'] .ff-fs-node__title small,
+.ff-theme--sage .ff-fs-node[data-kind='trigger'] .ff-fs-node__type,
+.ff-theme--sage .ff-fs-node[data-kind='trigger'] .ff-fs-node__foot,
+.ff-theme--sage .ff-fs-node[data-kind='trigger'] .ff-fs-node__field span {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.ff-theme--sage .ff-themed-node[data-kind='trigger'] .ff-themed-card__foot,
+.ff-theme--sage .ff-fs-node[data-kind='trigger'] .ff-fs-node__foot {
+  border-top-color: rgba(255, 255, 255, 0.16);
+}
+
+.ff-theme--sage .ff-themed-node[data-kind='worker'] .ff-themed-card,
+.ff-theme--sage .ff-themed-node[data-kind='ai'] .ff-themed-card,
+.ff-theme--sage .ff-fs-node[data-kind='worker'],
+.ff-theme--sage .ff-fs-node[data-kind='ai'],
+.ff-theme--sage .ff-fs-node[data-kind='gate'] {
+  border-color: #a2b865;
+  box-shadow: 0 3px 0 #b2c775;
+}
+
+.ff-theme--sage .ff-themed-card__icon {
+  background: transparent;
+}
+
+.ff-theme--sage .flow-edge,
+.ff-theme--sage .freeflow__edge-path,
+.ff-theme--sage .advanced-edge {
+  stroke-dasharray: 8 6;
+  marker-end: none;
+}
+
+.ff-theme--sage .freeflow__handle {
+  width: 6px;
+  height: 6px;
+}
+
+/* Violet glass: translucent frosted surfaces with luminous icon badge */
+.ff-theme--violet .ff-themed-card,
+.ff-theme--violet .ff-fs-node,
+.ff-theme--violet .ff-ui-base-node,
+.ff-theme--violet .flow-node {
+  backdrop-filter: blur(8px);
+}
+
+.ff-theme--violet .ff-themed-card__icon {
+  background: linear-gradient(145deg, #a270ff, #6628d4);
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(148, 96, 255, 0.4);
+}
+
+.ff-theme--violet .flow-edge,
+.ff-theme--violet .freeflow__edge-path,
+.ff-theme--violet .advanced-edge {
+  stroke-dasharray: 6 6;
+}
+
+/* Flowchart: soft role-tinted cards and matching port rings */
+.ff-theme--flowchart .ff-themed-card,
+.ff-theme--flowchart .ff-fs-node,
+.ff-theme--flowchart
+  .flow-node[data-graph-role]:not(.freeflow__node-themedCard):not(
+    .freeflow__node-themedDecision
+  ):not(.freeflow__node-themedLane):not(.freeflow__node-themedNote):not(
+    .flow-node--group
+  ):not(.flow-node--drawing):not(.flow-node--note):not(:has(.ff-fs-node)):not(
+    :has(.editable-shape)
+  ):not(:has(.grouping-container)) {
+  background: color-mix(in srgb, var(--ff-role) 8%, #ffffff);
+  border-color: color-mix(in srgb, var(--ff-role) 52%, #ffffff);
+}
+
+.ff-theme--flowchart .ff-themed-card__icon {
+  background: transparent;
+}
+
+.ff-theme--flowchart .ff-themed-card__foot,
+.ff-theme--flowchart .ff-fs-node__foot {
+  border-top-color: color-mix(in srgb, var(--ff-role) 22%, #ffffff);
+}
+
+.ff-theme--flowchart .ff-themed-decision__diamond {
+  border-color: color-mix(in srgb, var(--ff-role) 56%, #ffffff);
+}
+
+.ff-theme--flowchart .freeflow__handle {
+  border-color: var(--ff-role);
+}
+
+/* Charcoal: segmented dark header strip with uppercase titles */
+.ff-theme--charcoal .ff-themed-card,
+.ff-theme--charcoal .ff-fs-node,
+.ff-theme--charcoal .ff-ui-base-node {
+  padding: 0;
+  overflow: hidden;
+}
+
+.ff-theme--charcoal .ff-themed-card__head,
+.ff-theme--charcoal .ff-fs-node__head,
+.ff-theme--charcoal .ff-ui-base-node-header {
+  padding: 10px 13px;
+  background: #2a2a2e;
+  border-bottom: 1px solid #36363b;
+}
+
+.ff-theme--charcoal .ff-themed-card__icon {
+  background: transparent;
+  width: 22px;
+}
+
+.ff-theme--charcoal .ff-themed-card__title,
+.ff-theme--charcoal .ff-fs-node__title strong,
+.ff-theme--charcoal .ff-ui-base-node-title {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 12px;
+}
+
+.ff-theme--charcoal .ff-themed-card__foot {
+  margin: 0;
+  padding: 9px 13px;
+  border: 0;
+}
+
+/* Builder: high-contrast dark footer bar with oversized colored ports */
+.ff-theme--builder .ff-themed-card,
+.ff-theme--builder .ff-fs-node,
+.ff-theme--builder .ff-ui-base-node {
+  padding: 0;
+  overflow: hidden;
+}
+
+.ff-theme--builder .ff-themed-card__head {
+  padding: 12px 13px;
+}
+
+.ff-theme--builder .ff-themed-card__icon {
+  background: transparent;
+  color: #141418;
+  width: 20px;
+}
+
+.ff-theme--builder .ff-themed-card__foot,
+.ff-theme--builder .ff-fs-node__foot,
+.ff-theme--builder .ff-ui-base-node-footer {
+  margin: 0;
+  padding: 8px 13px;
+  background: #0e0e12;
+  color: #e4e4e7;
+  border: 0;
+}
+
+.ff-theme--builder .freeflow__handle {
+  background: var(--ff-role);
+  border: 2px solid #ffffff;
+  width: 11px;
+  height: 11px;
+}
+
+/* Swiss: crisp top role bar */
+.ff-theme--swiss .ff-themed-card,
+.ff-theme--swiss .ff-fs-node,
+.ff-theme--swiss .ff-ui-base-node,
+.ff-theme--swiss
+  .flow-node[data-graph-role]:not(.freeflow__node-themedCard):not(
+    .freeflow__node-themedDecision
+  ):not(.freeflow__node-themedLane):not(.freeflow__node-themedNote):not(
+    .flow-node--group
+  ):not(.flow-node--drawing):not(.flow-node--note):not(:has(.ff-fs-node)):not(
+    :has(.editable-shape)
+  ):not(:has(.grouping-container)) {
+  border-top: 5px solid var(--ff-role);
+}
+
+/* Brutalist: snappy offset lift on hover and high-contrast yellow/black buttons */
+.ff-theme--brutal .ff-themed-card,
+.ff-theme--brutal .ff-fs-node,
+.ff-theme--brutal .ff-ui-base-node {
+  transition:
+    transform 90ms ease,
+    box-shadow 90ms ease;
+}
+
+.ff-theme--brutal .ff-themed-card:hover,
+.ff-theme--brutal .ff-fs-node:hover,
+.ff-theme--brutal .ff-ui-base-node:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 8px 8px 0 #111111;
+}
+
+.ff-theme--brutal .ff-fs-btn--primary {
+  background: #111111;
+  color: #fde444;
+  border-color: #111111;
+}
+
+.ff-theme--brutal .ff-fs-chip-btn {
+  background: #fde444;
+  color: #111111;
+  border-color: #111111;
+}
+
+/* Blueprint: crisp uppercase monospace headers */
+.ff-theme--blueprint .ff-themed-card__title,
+.ff-theme--blueprint .ff-fs-node__title strong,
+.ff-theme--blueprint .ff-ui-base-node-title {
+  text-transform: uppercase;
+  font-size: 11.5px;
+}

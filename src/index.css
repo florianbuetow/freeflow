@@ -1,0 +1,61 @@
+@layer ff-reset {
+  * {
+    box-sizing: border-box;
+  }
+  :root {
+    font-family: var(--ff-font-sans);
+    color: var(--ff-text);
+    background: var(--ff-surface);
+    font-synthesis: none;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    margin: 0;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+  button {
+    cursor: pointer;
+    background: transparent;
+    border: 0;
+  }
+  button:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+  a:focus-visible,
+  textarea:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--ff-focus-ring);
+    outline-offset: 2px;
+  }
+  button:hover:enabled {
+    background-color: var(--ff-surface-hover);
+  }
+  h1,
+  h2,
+  h3,
+  p {
+    margin: 0;
+  }
+  input,
+  select {
+    min-width: 0;
+  }
+  button svg {
+    flex-shrink: 0;
+  }
+  button.flow-canvas__surface:hover:enabled {
+    background-color: transparent;
+  }
+  .freeflow .flow-canvas {
+    min-height: 0;
+  }
+}

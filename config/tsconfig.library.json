@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": {
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "noEmit": false,
+    "outDir": "../dist/library/types",
+    "rootDir": "../src",
+    "tsBuildInfoFile": "../node_modules/.tmp/tsconfig.library.tsbuildinfo"
+  },
+  "include": [
+    "../src/freeflow/index.ts",
+    "../src/ui/index.ts",
+    "../src/flow-studio/index.ts"
+  ]
+}
